@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Suite">
+    <test name="Test">
+        <classes>
+            <class name="com.ecommerceproject.tests.ProductListingTest"/>
+            <class name="com.ecommerceproject.tests.LoginTest"/>
+            <class name="com.ecommerceproject.tests.CheckoutCompleteTest"/>
+            <class name="com.ecommerceproject.tests.BrowserNavigation"/>
+            <class name="com.ecommerceproject.tests.CommonfeaturesTest"/>
+            <class name="com.ecommerceproject.tests.FavouritePageTest"/>
+            <class name="com.ecommerceproject.tests.CheckoutPageTest"/>
+            <class name="com.ecommerceproject.tests.BrokenLinksTest"/>
+            <class name="com.ecommerceproject.tests.CartPageTest"/>
+        </classes>
+    </test>
+</suite>

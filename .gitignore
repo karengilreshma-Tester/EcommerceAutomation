@@ -1,0 +1,8 @@
+target/
+test-output/
+*.log
+.env
+.DS_Store
+.settings/
+.classpath
+.project
