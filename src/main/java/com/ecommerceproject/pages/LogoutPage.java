@@ -1,4 +1,3 @@
-
 package com.ecommerceproject.pages;
 
 import java.time.Duration;
@@ -10,14 +9,14 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class LogoutPage {
 
-    WebDriver driver;
-    WebDriverWait wait;
+    private WebDriver driver;
+    private WebDriverWait wait;
 
     // Locators
-    By profile = By.xpath("//span[text()='test@qabrains.com']");
-    By logout = By.xpath("//div[contains(text(),'Log out')]");
-    By confirmLogout = By.xpath("//button[normalize-space()='Logout']");
-    By backToHome = By.xpath("//*[normalize-space()='Back to home']");
+    private By profile = By.xpath("//span[text()='test@qabrains.com']");
+    private By logout = By.xpath("//div[contains(text(),'Log out')]");
+    private By confirmLogout = By.xpath("//button[normalize-space()='Logout']");
+    private By backToHome = By.xpath("//*[normalize-space()='Back to home']");
 
     // Constructor
     public LogoutPage(WebDriver driver) {

@@ -11,9 +11,9 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class CheckoutPage {
 
-    WebDriver driver;
-    WebDriverWait wait;
-    JavascriptExecutor js;
+   private WebDriver driver;
+   private WebDriverWait wait;
+   private JavascriptExecutor js;
 
     // Constructor
     public CheckoutPage(WebDriver driver) {
@@ -23,9 +23,9 @@ public class CheckoutPage {
     }
 
     // Locators
-    By firstName = By.xpath("//input[@placeholder='Ex. John']");
-    By lastName = By.xpath("//input[@placeholder='Ex. Doe']");
-    By zipCode = By.xpath("//label[normalize-space()='Zip Code']/following-sibling::input");
+    private By firstName = By.xpath("//input[@placeholder='Ex. John']");
+    private By lastName = By.xpath("//input[@placeholder='Ex. Doe']");
+    private By zipCode = By.xpath("//label[normalize-space()='Zip Code']/following-sibling::input");
 
     By continueButton = By.xpath(
         "//button[.//span[normalize-space()='Continue']]"
@@ -73,7 +73,7 @@ public class CheckoutPage {
         button.click();
     }
     
-    By cancelButton = By.xpath(
+    private By cancelButton = By.xpath(
     	    "//*[self::button or self::a][normalize-space()='Cancel']"
     	);
 

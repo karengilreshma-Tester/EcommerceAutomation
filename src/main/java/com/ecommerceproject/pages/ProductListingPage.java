@@ -1,4 +1,3 @@
-
 package com.ecommerceproject.pages;
 
 import java.time.Duration;
@@ -12,53 +11,83 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-
 public class ProductListingPage {
 
-    WebDriver driver;
-    WebDriverWait wait;
-
-    public ProductListingPage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
-    }
+   private WebDriver driver;
+   private WebDriverWait wait;
 
     // Product listing locators
-    By productNames = By.xpath(
+   private By productNames = By.xpath(
         "//a[contains(@href,'product-details') and contains(@class,'text-lg')]"
     );
 
-    By productPrices = By.xpath(
+   private By productPrices = By.xpath(
         "//span[contains(@class,'text-black') and contains(@class,'font-bold')]"
     );
 
-    By productImages = By.xpath("//img[contains(@class,'object-contain')]");
+   private By productImages = By.xpath(
+        "//img[contains(@class,'object-contain')]"
+    );
 
-    By productDescriptions = By.xpath(
+   private By productDescriptions = By.xpath(
         "//a[contains(@class,'text-sm') and contains(@href,'product-details')]"
     );
 
-    By orderByDropdown = By.xpath("//button[@role='combobox']");
+   private By orderByDropdown = By.xpath(
+        "//button[@role='combobox']"
+    );
+
+   private By cartCount = By.xpath(
+        "//header[@id='ecommerce-header']//span[contains(@class,'rounded-2xl')]"
+    );
+
+   private By removeFromCartButton = By.xpath(
+        ".//button[normalize-space()='Remove from cart']"
+    );
+
+   private By favoriteButtonLocator = By.xpath(
+        ".//span[contains(@class,'top-3')]//button"
+    );
+
+   private By cartActionButtonLocator = By.xpath(
+        ".//button[normalize-space()='Add to cart' " +
+        "or normalize-space()='Remove from cart']"
+    );
+
+    // Constructor
+    public ProductListingPage(WebDriver driver) {
+
+        this.driver = driver;
+        this.wait = new WebDriverWait(
+            driver, Duration.ofSeconds(20)
+        );
+    }
 
     // Get product details
     public List<WebElement> getProductNames() {
+
         return driver.findElements(productNames);
     }
 
     public List<WebElement> getProductPrices() {
+
         return driver.findElements(productPrices);
     }
 
     public List<WebElement> getProductImages() {
+
         return driver.findElements(productImages);
     }
 
     public List<WebElement> getProductDescriptions() {
+
         return driver.findElements(productDescriptions);
     }
 
     public String getProductId(WebElement product) {
+
         String href = product.getAttribute("href");
+
         return href.substring(href.lastIndexOf("id=") + 3);
     }
 
@@ -76,10 +105,8 @@ public class ProductListingPage {
     }
 
     private By cartActionButton() {
-        return By.xpath(
-            ".//button[normalize-space()='Add to cart' " +
-            "or normalize-space()='Remove from cart']"
-        );
+
+        return cartActionButtonLocator;
     }
 
     // Check whether a product is already in cart
@@ -88,7 +115,7 @@ public class ProductListingPage {
         WebElement card = getProductCard(productId);
 
         List<WebElement> buttons = card.findElements(
-            By.xpath(".//button[normalize-space()='Remove from cart']")
+            removeFromCartButton
         );
 
         return !buttons.isEmpty();
@@ -98,14 +125,18 @@ public class ProductListingPage {
     public void addProductToCart(String productId) {
 
         WebElement card = getProductCard(productId);
-        WebElement button = card.findElement(cartActionButton());
+
+        WebElement button = card.findElement(
+            cartActionButton()
+        );
 
         String buttonText = button.getText().trim();
 
         if (buttonText.equals("Add to cart")) {
 
             ((JavascriptExecutor) driver).executeScript(
-                "arguments[0].scrollIntoView({block:'center'});", button
+                "arguments[0].scrollIntoView({block:'center'});",
+                button
             );
 
             ((JavascriptExecutor) driver).executeScript(
@@ -114,9 +145,12 @@ public class ProductListingPage {
 
             wait.until(d -> isProductInCart(productId));
 
-            System.out.println("Added product ID: " + productId);
+            System.out.println(
+                "Added product ID: " + productId
+            );
 
         } else {
+
             System.out.println(
                 "Product ID " + productId + " is already in cart."
             );
@@ -129,7 +163,7 @@ public class ProductListingPage {
         WebElement card = getProductCard(productId);
 
         WebElement removeButton = card.findElement(
-            By.xpath(".//button[normalize-space()='Remove from cart']")
+            removeFromCartButton
         );
 
         ((JavascriptExecutor) driver).executeScript(
@@ -143,7 +177,9 @@ public class ProductListingPage {
 
         wait.until(d -> !isProductInCart(productId));
 
-        System.out.println("Removed product ID: " + productId);
+        System.out.println(
+            "Removed product ID: " + productId
+        );
     }
 
     // Clear products left in cart from earlier test executions
@@ -152,29 +188,32 @@ public class ProductListingPage {
         List<String> productIds = new ArrayList<>();
 
         for (WebElement product : getProductNames()) {
+
             productIds.add(getProductId(product));
         }
 
         for (String productId : productIds) {
 
             if (isProductInCart(productId)) {
+
                 removeProductFromCart(productId);
             }
         }
 
-        System.out.println("Existing cart products cleared.");
+        System.out.println(
+            "Existing cart products cleared."
+        );
     }
 
     // Cart count
     public String getCartCount() {
 
-        By cartCount = By.xpath(
-            "//header[@id='ecommerce-header']//span[contains(@class,'rounded-2xl')]"
+        List<WebElement> counts = driver.findElements(
+            cartCount
         );
 
-        List<WebElement> counts = driver.findElements(cartCount);
-
         if (counts.isEmpty()) {
+
             return "0";
         }
 
@@ -185,7 +224,9 @@ public class ProductListingPage {
     public void clickOrderBy() {
 
         WebElement orderBy = wait.until(
-            ExpectedConditions.presenceOfElementLocated(orderByDropdown)
+            ExpectedConditions.presenceOfElementLocated(
+                orderByDropdown
+            )
         );
 
         ((JavascriptExecutor) driver).executeScript(
@@ -195,117 +236,137 @@ public class ProductListingPage {
 
     public void selectSortingOption(String option) {
 
-        ((JavascriptExecutor) driver).executeScript("window.scrollTo(0,0);");
+        ((JavascriptExecutor) driver).executeScript(
+            "window.scrollTo(0,0);"
+        );
 
         By sortingOption = By.xpath(
-            "//div[@role='option' and normalize-space()='" + option + "']"
+            "//div[@role='option' and normalize-space()='" +
+            option + "']"
         );
 
         WebElement element = wait.until(
-            ExpectedConditions.visibilityOfElementLocated(sortingOption)
+            ExpectedConditions.visibilityOfElementLocated(
+                sortingOption
+            )
         );
 
         ((JavascriptExecutor) driver).executeScript(
             "arguments[0].click();", element
         );
 
-        System.out.println("Sorting selected: " + option);
+        System.out.println(
+            "Sorting selected: " + option
+        );
     }
 
     // Add to favorites
+    public void addToFavorites(String productId) {
 
-public void addToFavorites(String productId) {
+        WebElement product = getProductCard(productId);
 
-    WebElement product = getProductCard(productId);
-
-    WebElement favoriteButton = product.findElement(
-        By.xpath(".//span[contains(@class,'top-3')]//button")
-    );
-
-    // Check whether the heart is already selected
-    String color = favoriteButton.getCssValue("color");
-
-    if (color.equals("rgba(255, 0, 0, 1)") ||
-        color.equals("rgb(255, 0, 0)")) {
-
-        System.out.println(
-            "Already in Favorites. Skipping product ID: " + productId
+        WebElement favoriteButton = product.findElement(
+            favoriteButtonLocator
         );
 
-        return;
+        // Check whether the heart is already selected
+        String color = favoriteButton.getCssValue("color");
+
+        if (color.equals("rgba(255, 0, 0, 1)") ||
+            color.equals("rgb(255, 0, 0)")) {
+
+            System.out.println(
+                "Already in Favorites. Skipping product ID: " +
+                productId
+            );
+
+            return;
+        }
+
+        // Add only if not already selected
+        ((JavascriptExecutor) driver).executeScript(
+            "arguments[0].scrollIntoView({block:'center'});",
+            favoriteButton
+        );
+
+        wait.until(
+            ExpectedConditions.elementToBeClickable(
+                favoriteButton
+            )
+        );
+
+        favoriteButton.click();
+
+        System.out.println(
+            "Added product to Favorites. ID: " + productId
+        );
     }
 
-    // Add only if not already selected
-    ((JavascriptExecutor) driver).executeScript(
-        "arguments[0].scrollIntoView({block:'center'});",
-        favoriteButton
-    );
+    // Select T-Shirt product
+    public boolean selectTShirtProduct(String productId) {
 
-    wait.until(
-        ExpectedConditions.elementToBeClickable(favoriteButton)
-    );
+        WebDriverWait wait = new WebDriverWait(
+            driver, Duration.ofSeconds(20)
+        );
 
-    favoriteButton.click();
+        // Locate exact T-Shirt product using Product ID
+        By tshirtLink = By.xpath(
+            "//a[contains(@href,'product-details?id=" +
+            productId + "')]" +
+            "[.//img[@alt='Sample T-Shirt Name']]"
+        );
 
-    System.out.println(
-        "Added product to Favorites. ID: " + productId
-    );
+        WebElement product = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(
+                tshirtLink
+            )
+        );
+
+        System.out.println(
+            "Expected Product ID: " + productId
+        );
+
+        System.out.println(
+            "Actual Product URL: " +
+            product.getAttribute("href")
+        );
+
+        // Scroll product to the center of the screen
+        ((JavascriptExecutor) driver).executeScript(
+            "arguments[0].scrollIntoView({block:'center', inline:'center'});",
+            product
+        );
+
+        // Wait for element visibility
+        wait.until(
+            ExpectedConditions.visibilityOf(product)
+        );
+
+        // Click using JavaScriptExecutor to avoid click interception
+        ((JavascriptExecutor) driver).executeScript(
+            "arguments[0].click();", product
+        );
+
+        // Wait for navigation to Product Details page
+        wait.until(
+            ExpectedConditions.urlContains(
+                "/ecommerce/product-details?id=" + productId
+            )
+        );
+
+        // Verify product navigation
+        String actualURL = driver.getCurrentUrl();
+
+        System.out.println("T-Shirt selected successfully.");
+
+        System.out.println(
+            "Product ID: " + productId
+        );
+
+        System.out.println(
+            "Current URL: " + actualURL
+        );
+
+        return actualURL.endsWith("id=" + productId);
+    }
 }
-
-
- public boolean selectTShirtProduct(String productId) {
-
-     WebDriverWait wait =
-         new WebDriverWait(driver, Duration.ofSeconds(20));
-
-     // Locate exact T-Shirt product using Product ID
-     By tshirtLink = By.xpath(
-         "//a[contains(@href,'product-details?id=" + productId + "')]" +
-         "[.//img[@alt='Sample T-Shirt Name']]"
-     );
-
-     WebElement product = wait.until(
-         ExpectedConditions.visibilityOfElementLocated(tshirtLink)
-     );
-
-     System.out.println("Expected Product ID: " + productId);
-     System.out.println(
-         "Actual Product URL: " + product.getAttribute("href")
-     );
-
-     // Scroll product to the center of the screen
-     ((JavascriptExecutor) driver).executeScript(
-         "arguments[0].scrollIntoView({block:'center', inline:'center'});",
-         product
-     );
-
-     // Wait for element visibility
-     wait.until(
-         ExpectedConditions.visibilityOf(product)
-     );
-
-     // Click using JavaScriptExecutor to avoid click interception
-     ((JavascriptExecutor) driver).executeScript(
-         "arguments[0].click();", product
-     );
-
-     // Wait for navigation to Product Details page
-     wait.until(ExpectedConditions.urlContains(
-         "/ecommerce/product-details?id=" + productId
-     ));
-
-     // Verify product navigation
-     String actualURL = driver.getCurrentUrl();
-
-		
-		 
-		 
-   
-
-     System.out.println("T-Shirt selected successfully.");
-     System.out.println("Product ID: " + productId);
-     System.out.println("Current URL: " + actualURL);
-     return actualURL.endsWith("id=" + productId);
-     
- }
-    }

@@ -1,4 +1,3 @@
-
 package com.ecommerceproject.pages;
 
 import java.time.Duration;
@@ -12,9 +11,9 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class CheckoutCompletePage {
 
-    WebDriver driver;
-    WebDriverWait wait;
-    JavascriptExecutor js;
+    private WebDriver driver;
+    private WebDriverWait wait;
+    private JavascriptExecutor js;
 
     // Constructor
     public CheckoutCompletePage(WebDriver driver) {
@@ -24,15 +23,15 @@ public class CheckoutCompletePage {
     }
 
     // Locators
-    By completeHeading = By.xpath(
+    private By completeHeading = By.xpath(
         "//div[@id='checkout-complete']//h3[normalize-space()='Checkout: Complete!']"
     );
 
-    By orderConfirmation = By.xpath(
+    private By orderConfirmation = By.xpath(
         "//div[@id='checkout-complete']//h3[normalize-space()='Thank you for your order!']"
     );
 
-    By continueShoppingButton = By.xpath(
+    private By continueShoppingButton = By.xpath(
         "//div[@id='checkout-complete']//button[.//span[normalize-space()='Continue Shopping']]"
     );
 

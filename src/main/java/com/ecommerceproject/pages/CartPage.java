@@ -1,4 +1,3 @@
-
 package com.ecommerceproject.pages;
 
 import java.time.Duration;
@@ -14,21 +13,21 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class CartPage {
 
-    WebDriver driver;
-    WebDriverWait wait;
-    By checkoutButton = By.xpath("//button[.//span[text()='Checkout']]");
-    
+    private WebDriver driver;
+    private WebDriverWait wait;
+
+    private By checkoutButton = By.xpath("//button[.//span[text()='Checkout']]");
 
     // Cart summary locators
-    By itemTotal = By.xpath(
+    private By itemTotal = By.xpath(
         "//p[starts-with(normalize-space(),'Item Total')]"
     );
 
-    By tax = By.xpath(
+    private By tax = By.xpath(
         "//p[starts-with(normalize-space(),'Tax')]"
     );
 
-    By grandTotal = By.xpath(
+    private By grandTotal = By.xpath(
         "//p[starts-with(normalize-space(),'Total :')]"
     );
 
@@ -55,8 +54,6 @@ public class CartPage {
     public String getGrandTotal() {
         return getAmount(grandTotal);
     }
-
-
 
     public CartPage(WebDriver driver) {
         this.driver = driver;
@@ -177,9 +174,8 @@ public class CartPage {
         wait.until(d -> !isProductPresent(productName));
 
         System.out.println(productName + " successfully removed from Cart.");
-        
     }
-    
+
     public void clickCheckout() {
 
         WebElement checkout = driver.findElement(checkoutButton);
@@ -193,7 +189,8 @@ public class CartPage {
         // Click Checkout
         js.executeScript("arguments[0].click();", checkout);
     }
- // Get all product details from Cart Page
+
+    // Get all product details from Cart Page
     public List<String[]> getCartProductDetails() {
 
         List<String[]> productDetails = new ArrayList<>();
@@ -203,6 +200,7 @@ public class CartPage {
         );
 
         List<WebElement> products = driver.findElements(productNames);
+
         for (WebElement element : products) {
 
             String name = element.getText().trim();
